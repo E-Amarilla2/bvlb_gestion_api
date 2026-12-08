@@ -9,8 +9,6 @@ services:
       - .env
     volumes:
       - /home/ec2-user/.aws:/root/.aws:ro
-      - /postventa/multimedia:/app/archivos/multimedia
-      - /postventa/hiloscorreos:/app/archivos/hiloscorreos
     networks:
       - bvlb_keycloak_api_network
       - bvlb_principal_web_network
