@@ -1,7 +1,7 @@
 services:
   api:
     build: .
-    container_name: intranet_gener_tickets_api
+    container_name: bvlb_gestion_api
     restart: unless-stopped
     expose:
       - "8210"
@@ -12,13 +12,13 @@ services:
       - /postventa/multimedia:/app/archivos/multimedia
       - /postventa/hiloscorreos:/app/archivos/hiloscorreos
     networks:
-      - intranet_api_keycloak_network
-      - intranet_gestion_auth_network
+      - bvlb_keycloak_api_network
+      - bvlb_principal_web_network
     external_links:
       - mysql-db-api-keycloak:mysql-db-api-keycloak
 
 networks:
-  intranet_api_keycloak_network:
+  bvlb_keycloak_api_network:
     external: true
-  intranet_gestion_auth_network:
+  bvlb_principal_web_network:
     external: true
